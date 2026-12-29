@@ -171,7 +171,7 @@ void main() {
   color = mix(color, uShore, shore * 0.8);
 
   vec2 q = vWorld.xz / (SIZE * 0.5);
-  float rim = smoothstep(1.0, 0.72, length(q * vec2(0.98, 0.98)));
+  float rim = smoothstep(1.0, 0.82, length(q * vec2(0.98, 0.98)));
   float haze = exp(-pow(max(distance(uEye, vWorld) - uHaze.x, 0.0) / uHaze.y, 1.6));
   float alpha = rim * haze;
   outColor = vec4(color * alpha, alpha);
@@ -459,9 +459,13 @@ export const createTerrain = async (canvas, { url, coarse = false, theme = "ligh
     const rect = canvas.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height_ = Math.max(1, rect.height);
-    ratio = Math.min(window.devicePixelRatio || 1, maxRatio);
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height_ * ratio);
+    /* At most about 4.5 million pixels, so large high-density screens stay smooth. */
+    ratio = Math.min(window.devicePixelRatio || 1, maxRatio, Math.sqrt(4.5e6 / (width * height_)));
+    const columns = Math.round(width * ratio);
+    const rows = Math.round(height_ * ratio);
+    /* Setting the size clears the canvas, so only do it when it changes. */
+    if (canvas.width !== columns) canvas.width = columns;
+    if (canvas.height !== rows) canvas.height = rows;
   };
 
   const drawLine = (line, options) => {

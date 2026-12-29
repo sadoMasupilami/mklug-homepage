@@ -52,6 +52,7 @@
     <link rel="stylesheet" href="../styles.css" />
 
     <script>
+      document.documentElement.classList.add("js");
       try {
         var theme = localStorage.getItem("theme");
         if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
@@ -192,12 +193,11 @@
           <div class="stage-poster"></div>
           <canvas data-terrain="../assets/terrain.bin"></canvas>
           <div class="labels" data-labels hidden>
-            <span class="label label-pin" data-at="46.6125,13.8475" data-rise="0.9"><b><img src="../assets/michael-klug-pin.webp" alt="" width="64" height="64" /></b><i>Villach</i></span>
-            <span class="label label-peak" data-at="46.6035,13.6708" data-rise="0.5"><b>Dobratsch</b><i>2166 m</i></span>
-            <span class="label label-peak" data-at="46.5077,13.9531" data-rise="0.5"><b>Mittagskogel</b><i>2145 m</i></span>
-            <span class="label label-peak label-minor" data-at="46.6953,13.9142" data-rise="0.4"><b>Gerlitzen</b><i>1909 m</i></span>
-            <span class="label label-water" data-at="46.5740,13.9270"><b>Faaker See</b></span>
-            <span class="label label-water" data-at="46.6640,13.9720"><b>Ossiacher See</b></span>
+            <span class="label label-pin" data-at="46.6125,13.8475"><b><img src="../assets/michael-klug-pin.webp" alt="" width="64" height="64" /></b><i>Villach</i></span>
+            <span class="label label-peak" data-at="46.6035,13.6708"><b>Dobratsch</b><i>2166 m</i></span>
+            <span class="label label-peak" data-at="46.5077,13.9531"><b>Mittagskogel</b><i>2145 m</i></span>
+            <span class="label label-water" data-at="46.5740,13.9270" data-shore="1"><b>Faaker See</b></span>
+            <span class="label label-water" data-at="46.6640,13.9720" data-shore="0.7"><b>Ossiacher See</b></span>
           </div>
         </div></div>
 
@@ -206,9 +206,8 @@
             <h1 id="hero-title">Der sichere Weg, <br />der einfache Weg.</h1>
             <div class="hero-copy">
               <p>
-                Ich bin Michael Klug, Senior Platform Architect bei FULLSTACKS und Kubestronaut.
-                Ich entwerfe Plattformen auf Kubernetes, Rancher und OpenShift, auf denen das Richtige
-                auch das Schnellste ist.
+                Ich bin Michael Klug, Kubestronaut und Senior Platform Architect bei FULLSTACKS.
+                Ich entwerfe Plattformen auf Kubernetes, Rancher und OpenShift, auf denen der richtige Weg auch der schnellste ist.
               </p>
               <p class="actions">
                 <a class="button" href="mailto:michiklug85@gmail.com">Gespräch starten</a>
@@ -221,10 +220,9 @@
         <section class="approach" id="approach" aria-labelledby="approach-title">
           <div class="wrap">
             <header class="approach-head" data-shot="1">
-              <h2 id="approach-title">Die beste Plattform ist die, an die niemand denken muss.</h2>
+              <h2 id="approach-title">Die beste Plattform ist die, über die niemand nachdenken muss.</h2>
               <p>
-                Ich arbeite rückwärts von den Momenten, die Teams ausbremsen, und forme Architektur,
-                Automatisierung und Betriebsmodell rund um einen einfacheren Weg nach vorn.
+                Ich setze dort an, wo Teams ausgebremst werden, und gestalte Architektur, Automatisierung und Betriebsmodell so, dass der Weg einfacher wird.
               </p>
             </header>
 
@@ -233,19 +231,18 @@
                 <span class="blaze" aria-hidden="true">1</span>
                 <h3>Reibung finden</h3>
                 <p>
-                  Dem echten Weg von der Idee bis in Produktion folgen und finden, wo das Vertrauen
-                  sinkt: langsames Feedback, unklare Zuständigkeiten, versteckte manuelle Schritte.
+                  Dem echten Weg von der Idee bis in die Produktion folgen und erkennen, wo Vertrauen verloren geht: langsames Feedback, unklare Zuständigkeiten, versteckte manuelle Schritte.
                 </p>
-                <p class="measure"><i class="line line-direct" aria-hidden="true"></i><span>Direkt auf den Dobratsch: <b>13,4 km</b>, bis zu <b>56 %</b> Steigung</span></p>
+                <p class="measure"><i class="line line-direct" aria-hidden="true"></i><span>Direkt auf den Dobratsch <b>13,4 km, bis zu 56 % Steigung</b></span></p>
               </li>
               <li class="step" data-shot="2">
                 <span class="blaze" aria-hidden="true">2</span>
                 <h3>Den Weg ebnen</h3>
                 <p>
                   Gute Entscheidungen in sichere Defaults, wiederverwendbare Templates und Self-Service
-                  verwandeln, damit der richtige Weg auch der schnellste ist.
+                  verwandeln.
                 </p>
-                <p class="measure"><i class="line line-route" aria-hidden="true"></i><span>Die markierte Route: <b>16,7 km</b>, nie steiler als <b>20 %</b></span></p>
+                <p class="measure"><i class="line line-route" aria-hidden="true"></i><span>Die rote Route <b>16,7 km, nie steiler als 20 %</b></span></p>
               </li>
               <li class="step" data-shot="3">
                 <span class="blaze" aria-hidden="true">3</span>
@@ -255,7 +252,7 @@
                   vorankommen und die Plattform gemeinsam weiterentwickeln. Secure by default, im besten
                   Sinne langweilig.
                 </p>
-                <p class="measure"><i class="line line-walkers" aria-hidden="true"></i><span>Alle finden den Weg, auch ohne Guide</span></p>
+                <p class="measure"><i class="line line-walkers" aria-hidden="true"></i><span>Das ganze Team <b>findet den Weg ohne Bergführer</b></span></p>
               </li>
             </ol>
           </div>
@@ -284,7 +281,7 @@
             <svg class="tile" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <use href="../assets/map.svg#t-loop" />
               <path class="casing" d="M98.8 151.5L103 149.4L106.5 146.2L121.5 125.4L130 108.9L136 100.6L137.7 95.9L137.8 85.2L141.6 71L140.9 65.1L129 42.2L124.3 38L118.3 35.9L89.9 35.7L85.2 36.6L81.7 38.4L71.5 48.5L61.5 56.5L57.1 65.1L54.2 75.7L45.6 84L43.1 89.9L42.9 97L44.8 103L54.3 111.2L58.1 124.3L71.1 139.6L77.6 145.6L87.6 151.2L93.5 152.3L98.8 151.5Z" /><path class="trail" d="M98.8 151.5L103 149.4L106.5 146.2L121.5 125.4L130 108.9L136 100.6L137.7 95.9L137.8 85.2L141.6 71L140.9 65.1L129 42.2L124.3 38L118.3 35.9L89.9 35.7L85.2 36.6L81.7 38.4L71.5 48.5L61.5 56.5L57.1 65.1L54.2 75.7L45.6 84L43.1 89.9L42.9 97L44.8 103L54.3 111.2L58.1 124.3L71.1 139.6L77.6 145.6L87.6 151.2L93.5 152.3L98.8 151.5Z" />
-              <circle class="walker" r="5.5"><animateMotion dur="9s" repeatCount="indefinite" path="M98.8 151.5L103 149.4L106.5 146.2L121.5 125.4L130 108.9L136 100.6L137.7 95.9L137.8 85.2L141.6 71L140.9 65.1L129 42.2L124.3 38L118.3 35.9L89.9 35.7L85.2 36.6L81.7 38.4L71.5 48.5L61.5 56.5L57.1 65.1L54.2 75.7L45.6 84L43.1 89.9L42.9 97L44.8 103L54.3 111.2L58.1 124.3L71.1 139.6L77.6 145.6L87.6 151.2L93.5 152.3L98.8 151.5Z" /></circle>
+              <circle class="walker" r="5.5"><animateMotion data-lap dur="4.8s" fill="freeze" path="M98.8 151.5L103 149.4L106.5 146.2L121.5 125.4L130 108.9L136 100.6L137.7 95.9L137.8 85.2L141.6 71L140.9 65.1L129 42.2L124.3 38L118.3 35.9L89.9 35.7L85.2 36.6L81.7 38.4L71.5 48.5L61.5 56.5L57.1 65.1L54.2 75.7L45.6 84L43.1 89.9L42.9 97L44.8 103L54.3 111.2L58.1 124.3L71.1 139.6L77.6 145.6L87.6 151.2L93.5 152.3L98.8 151.5Z" /></circle>
             </svg>
             <h3>Developer Experience</h3>
             <p>
@@ -303,7 +300,7 @@
             </svg>
             <h3>Rancher &amp; OpenShift</h3>
             <p>
-              Plattform-Fundamente, Multi-Cluster-Muster und interne Konventionen, die betreibbar
+              Plattformfundamente, Multi-Cluster-Muster und interne Konventionen, die betreibbar
               bleiben, auch wenn die Landschaft wächst.
             </p>
             <p class="tools">Kubernetes, Rancher, OpenShift</p>
@@ -346,7 +343,7 @@
             </svg>
             <h3>Observability &amp; Mesh</h3>
             <p>
-              OpenTelemetry-first Telemetrie-Pipelines und Istio Service Mesh, die Laufzeit-Komplexität
+              Telemetrie-Pipelines auf Basis von OpenTelemetry und ein Istio Service Mesh, die Laufzeit-Komplexität
               in Signale verwandeln, die Teams verstehen und nutzen.
             </p>
             <p class="tools">OpenTelemetry, Istio, Prometheus</p>
@@ -359,6 +356,7 @@
         <div class="wrap career-grid">
           <div class="career-side">
             <h2 id="career-title">Vom Linux-Betrieb zur Plattformarchitektur</h2>
+            <p class="career-intro">Mehr als ein Jahrzehnt in Produktunternehmen, in der Beratung und im Enterprise-Umfeld.</p>
             <figure class="profile" data-profile aria-hidden="true">
               <svg viewBox="-6 -34 630 372">
                 <defs><clipPath id="walked"><rect data-window x="0" y="-40" width="600" height="400" /></clipPath></defs>
@@ -371,7 +369,7 @@
                 <g class="flag"><path class="mast" d="M600 14v-42" /><path class="cloth" d="M600-28l-34 8 34 9z" /></g>
                 <g class="years"><text x="0" y="334">2014</text><text x="277" y="334">2020</text><text x="363" y="334">2022</text><text x="415" y="334">2023</text><text x="508" y="334">2025</text><text x="600" y="334" text-anchor="end">heute</text></g>
               </svg>
-              <figcaption>Das Profil ist der echte Anstieg der roten Route: von Villach auf 501 m bis zum Dobratsch auf 2166 m.</figcaption>
+              <figcaption>Das Profil ist der echte Anstieg der roten Route: von Villach auf 501 m bis zum Dobratsch auf 2166 m.</figcaption>
             </figure>
           </div>
 
@@ -392,7 +390,7 @@
               <time>2022 bis 2023</time>
               <h3>Customer Success Manager &amp; Technical Lead</h3>
               <p class="org">IBM, Wien</p>
-              <p>Lösungsarchitekturen und MVPs auf Red Hat OpenShift, technische Leitung eines OpenShift-basierten Projekts und Schulungen für Kolleginnen und Kollegen zu OpenShift, GitOps und Cloud-nativer Entwicklung.</p>
+              <p>Lösungsarchitekturen und MVPs auf Red Hat OpenShift, technische Leitung eines OpenShift-basierten Projekts und Schulungen für Kolleginnen und Kollegen zu OpenShift, GitOps und cloud-nativer Entwicklung.</p>
             </li>
             <li data-span="277,369">
               <time>2020 bis 2022</time>
@@ -422,9 +420,7 @@
           <header class="section-head">
             <h2 id="talks-title">Anderen den Weg zeigen</h2>
             <p>
-              Aus praktischer Plattformarbeit mache ich Talks, Lehrveranstaltungen und Community-Abende,
-              die anderen Engineers helfen, schneller und mit weniger versteckten Annahmen
-              voranzukommen.
+              Aus praktischer Plattformarbeit mache ich Talks, Lehrveranstaltungen und Community-Abende für andere Engineers. Hier eine Auswahl der Talks.
             </p>
           </header>
 
@@ -436,7 +432,7 @@
                 <time datetime="2026-06-11">Juni 2026</time>
               </a>
               <div class="sign-note">
-                <p>Rebuilds, Image-Pushes, Helm-Upgrades, Warten auf Pods, und wie ein schneller Kubernetes Inner Loop stattdessen aussieht: Live Update vs. Sync, lokal vs. remote, Shared Cluster vs. Laptop. Mit Live-Demo. Erstmals gezeigt bei APEC 2026 in Wien.</p>
+                <p>Rebuilds, Image-Pushes, Helm-Upgrades, Warten auf Pods: was daran bremst und wie ein schneller Inner Loop für Kubernetes aussieht: Live Update vs. Sync, lokal vs. remote, Shared Cluster vs. Laptop. Mit Live-Demo. Erstmals gezeigt auf der APEC 2026 in Wien.</p>
                 <p class="links"><a href="https://austrian-plattform-engineering-community.sessionize.com/session/1134479" target="_blank" rel="noreferrer">APEC-Session</a><a href="https://github.com/sadoMasupilami/tilt-demo" target="_blank" rel="noreferrer">Demo</a></p>
               </div>
             </li>
@@ -447,7 +443,7 @@
                 <time datetime="2026-05-07">Mai 2026</time>
               </a>
               <div class="sign-note">
-                <p>Sichere, standardisierte Projekte und Workspaces praktisch ohne Aufwand, vom Plattform-Team mit Coder und Backstage als Service bereitgestellt.</p>
+                <p>Sichere, standardisierte Projekte und Workspaces praktisch ohne Aufwand, vom Plattformteam mit Coder und Backstage als Service bereitgestellt.</p>
                 <p class="with">Mit Konrad Renner</p>
               </div>
             </li>
@@ -462,18 +458,18 @@
                 <p class="with">Mit Konrad Renner</p>
               </div>
             </li>
-            <li>
+            <li class="older">
               <a class="sign" href="https://www.linkedin.com/posts/fullstacks-gmbh_viennadevopsroundtable-staycool-devops-activity-7237053583802695680-0Mi7" target="_blank" rel="noreferrer">
                 <h3>DevOps done right</h3>
                 <span class="sign-where">Vienna DevOps Roundtable</span>
                 <time datetime="2024-09-19">Sep. 2024</time>
               </a>
               <div class="sign-note">
-                <p>Lightning Talk über eine wirklich Cloud-native DevSecOps-Experience.</p>
+                <p>Lightning Talk über eine wirklich cloud-native DevSecOps-Experience.</p>
                 <p class="with">Mit Konrad Renner, Lisa Steinwendtner und Thomas Salzer</p>
               </div>
             </li>
-            <li>
+            <li class="older">
               <a class="sign" href="https://ocgroups.dev/cncf/group/cloud-native-graz/event/ap3df2r" target="_blank" rel="noreferrer">
                 <h3>Don’t get Tilted (or do)</h3>
                 <span class="sign-where">CNCF Meetup #11, Graz</span>
@@ -483,10 +479,10 @@
                 <p>Tilt.dev für die lokale Kubernetes-Entwicklung: Live Updates statt Rebuild und Redeploy, einfacheres Debugging und eine Live-Demo.</p>
               </div>
             </li>
-            <li>
+            <li class="older">
               <a class="sign" href="https://github.com/DrackThor/cncf-chapter-graz/blob/main/2022-08-29/workflow-engines.pdf" target="_blank" rel="noreferrer">
                 <h3>Kubernetes-native workflow engines</h3>
-                <span class="sign-where">CNCF Meetup #3, Graz</span>
+                <span class="sign-where">CNCF Meetup #3, Graz (Slides, PDF)</span>
                 <time datetime="2022-08-29">Aug. 2022</time>
               </a>
               <div class="sign-note">
@@ -494,10 +490,10 @@
                 <p class="links"><a href="https://ocgroups.dev/cncf/group/cloud-native-graz/event/vzfn3z9" target="_blank" rel="noreferrer">Event</a><a href="https://github.com/sadoMasupilami/cncf_workflows" target="_blank" rel="noreferrer">Demo</a></p>
               </div>
             </li>
-            <li>
+            <li class="older">
               <a class="sign" href="https://github.com/DrackThor/cncf-chapter-graz/blob/main/2021-11/2021_11_gitops_argocd.pdf" target="_blank" rel="noreferrer">
                 <h3 lang="de">GitOps mit Argo CD</h3>
-                <span class="sign-where">CNCF Meetup, Graz</span>
+                <span class="sign-where">CNCF Meetup, Graz (Slides, PDF)</span>
                 <time datetime="2021-11-24">Nov. 2021</time>
               </a>
               <div class="sign-note">
@@ -513,8 +509,7 @@
           <h3>Gastlektor an der FH Joanneum</h3>
           <p class="org">Graz, seit 2021</p>
           <p>
-            Jedes Sommersemester plane und unterrichte ich den Block „Containerization &amp; Kubernetes“ in
-            der Master-Lehrveranstaltung „Software Design and DevOps“ mit.
+            Jedes Sommersemester plane und halte ich im Team den Block „Containerization &amp; Kubernetes“ der Master-Lehrveranstaltung „Software Design and DevOps“.
           </p>
           <p>Hands-on, Etappe für Etappe auf einem echten Cluster:</p>
           <ol class="stages"><li>Docker</li><li>Kubernetes</li><li>GitOps</li></ol>
@@ -539,10 +534,10 @@
       <section class="section credentials" id="credentials" aria-labelledby="credentials-title">
         <div class="wrap">
           <header class="section-head">
-            <h2 id="credentials-title">Zwölf Stempel im Wanderpass</h2>
+            <h2 id="credentials-title">Zwölf Zertifikate, ein Wanderpass</h2>
             <p>
               Kubernetes-Administration, Application Delivery, Security, GitOps, Service Mesh,
-              Observability und Cloud. Jeder verlinkte Stempel führt zum Badge auf Credly.
+              Observability und Cloud. Jeder Stempel führt zum Badge auf Credly.
             </p>
           </header>
 
@@ -550,7 +545,7 @@
             <article class="page page-main">
               <svg class="stamp ink-d" style="--r: -5deg" viewBox="0 0 320 320" aria-hidden="true">
                 <circle cx="160" cy="160" r="150" /><circle class="thin" cx="160" cy="160" r="142" /><circle class="thin" cx="160" cy="160" r="112" />
-                <path id="k1" class="none" d="M38 160a122 122 0 0 1 244 0" /><path id="k2" class="none" d="M27 160a133 133 0 0 0 266 0" />
+                <path id="k1" class="none" d="M43.500 160a116.500 116.500 0 0 1 233 0" /><path id="k2" class="none" d="M28 160a132 132 0 0 0 264 0" />
                 <text class="arc-lg"><textPath href="#k1" startOffset="50%">KUBESTRONAUT</textPath></text>
                 <text class="arc-md"><textPath href="#k2" startOffset="50%">CLOUD NATIVE COMPUTING FOUNDATION</textPath></text>
                 <g class="helm"><circle cx="160" cy="132" r="35" /><circle cx="160" cy="132" r="11" /><path d="M160 78v43M160 143v43M106 132h43M171 132h43M121.800 93.800l30.400 30.400M167.800 139.800l30.400 30.400M198.200 93.800l-30.400 30.400M152.200 139.800l-30.400 30.400" /></g>
@@ -566,72 +561,72 @@
             <ul class="page stamps">
               <li>
                 <a href="https://www.credly.com/badges/2878c2cc-ad54-4fa1-bb05-195f686e6bb5/linked_in_profile" target="_blank" rel="noreferrer">
-                  <svg class="stamp ink-a" style="--r: -7deg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="63" /><circle class="thin" cx="70" cy="70" r="43" /><path id="s0" class="none" d="M17.500 70a52.500 52.500 0 0 1 105 0" /><path id="u0" class="none" d="M12.500 70a57.500 57.500 0 0 0 115 0" /><text class="arc"><textPath href="#s0" startOffset="50%">LINUX FOUNDATION</textPath></text><text class="arc"><textPath href="#u0" startOffset="50%">KUBERNETES</textPath></text><text class="code" x="70" y="76">CKA</text><text class="yr" x="70" y="93">2024</text></svg>
+                  <svg class="stamp ink-a" style="--r: -7deg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="63" /><circle class="thin" cx="70" cy="70" r="43" /><path id="s0" class="none" d="M21 70a49 49 0 0 1 98 0" /><path id="u0" class="none" d="M13 70a57 57 0 0 0 114 0" /><text class="arc"><textPath href="#s0" startOffset="50%">LINUX FOUNDATION</textPath></text><text class="arc"><textPath href="#u0" startOffset="50%">KUBERNETES</textPath></text><text class="code" x="70" y="76">CKA</text><text class="yr" x="70" y="93">2024</text></svg>
                   <strong>Certified Kubernetes Administrator</strong>
-                  <small>Linux Foundation<br />2024</small>
+                  <span class="sr-only">, Linux Foundation, 2024</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/9b6966a0-2987-46ea-bf01-4bb881c66b4e/linked_in_profile" target="_blank" rel="noreferrer">
-                  <svg class="stamp ink-a" style="--r: 5deg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="63" /><circle class="thin" cx="70" cy="70" r="43" /><path id="s1" class="none" d="M17.500 70a52.500 52.500 0 0 1 105 0" /><path id="u1" class="none" d="M12.500 70a57.500 57.500 0 0 0 115 0" /><text class="arc"><textPath href="#s1" startOffset="50%">LINUX FOUNDATION</textPath></text><text class="arc"><textPath href="#u1" startOffset="50%">KUBERNETES</textPath></text><text class="code" x="70" y="76">CKAD</text><text class="yr" x="70" y="93">2024</text></svg>
+                  <svg class="stamp ink-a" style="--r: 5deg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="63" /><circle class="thin" cx="70" cy="70" r="43" /><path id="s1" class="none" d="M21 70a49 49 0 0 1 98 0" /><path id="u1" class="none" d="M13 70a57 57 0 0 0 114 0" /><text class="arc"><textPath href="#s1" startOffset="50%">LINUX FOUNDATION</textPath></text><text class="arc"><textPath href="#u1" startOffset="50%">KUBERNETES</textPath></text><text class="code" x="70" y="76">CKAD</text><text class="yr" x="70" y="93">2024</text></svg>
                   <strong>Certified Kubernetes Application Developer</strong>
-                  <small>Linux Foundation<br />2024</small>
+                  <span class="sr-only">, Linux Foundation, 2024</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/590890c8-0853-4305-8e59-6575182fbf09/linked_in_profile" target="_blank" rel="noreferrer">
-                  <svg class="stamp ink-a" style="--r: -3deg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="63" /><circle class="thin" cx="70" cy="70" r="43" /><path id="s2" class="none" d="M17.500 70a52.500 52.500 0 0 1 105 0" /><path id="u2" class="none" d="M12.500 70a57.500 57.500 0 0 0 115 0" /><text class="arc"><textPath href="#s2" startOffset="50%">LINUX FOUNDATION</textPath></text><text class="arc"><textPath href="#u2" startOffset="50%">KUBERNETES</textPath></text><text class="code" x="70" y="76">CKS</text><text class="yr" x="70" y="93">2024</text></svg>
+                  <svg class="stamp ink-a" style="--r: -3deg" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="63" /><circle class="thin" cx="70" cy="70" r="43" /><path id="s2" class="none" d="M21 70a49 49 0 0 1 98 0" /><path id="u2" class="none" d="M13 70a57 57 0 0 0 114 0" /><text class="arc"><textPath href="#s2" startOffset="50%">LINUX FOUNDATION</textPath></text><text class="arc"><textPath href="#u2" startOffset="50%">KUBERNETES</textPath></text><text class="code" x="70" y="76">CKS</text><text class="yr" x="70" y="93">2024</text></svg>
                   <strong>Certified Kubernetes Security Specialist</strong>
-                  <small>Linux Foundation<br />2024</small>
+                  <span class="sr-only">, Linux Foundation, 2024</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/17396214-56f9-4669-8831-accf2b2cf406/linked_in_profile" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-b" style="--r: 4deg" viewBox="0 0 140 140" aria-hidden="true"><path d="M70 6 126 38V102L70 134 14 102V38Z" /><path class="thin" d="M70 13 120 41.500V98.500L70 127 20 98.500V41.500Z" /><text class="tiny" x="70" y="42">LINUX</text><text class="tiny" x="70" y="52">FOUNDATION</text><path class="thin" d="M20 59H120M20 92H120" /><text class="code" x="70" y="85">CGOA</text><text class="yr" x="70" y="108">2025</text></svg>
                   <strong>Certified GitOps Associate</strong>
-                  <small>Linux Foundation<br />2025</small>
+                  <span class="sr-only">, Linux Foundation, 2025</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/366ce829-1753-4521-adf3-b970d9c75f63/linked_in_profile" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-b" style="--r: -6deg" viewBox="0 0 140 140" aria-hidden="true"><path d="M70 6 126 38V102L70 134 14 102V38Z" /><path class="thin" d="M70 13 120 41.500V98.500L70 127 20 98.500V41.500Z" /><text class="tiny" x="70" y="42">LINUX</text><text class="tiny" x="70" y="52">FOUNDATION</text><path class="thin" d="M20 59H120M20 92H120" /><text class="code" x="70" y="85">CAPA</text><text class="yr" x="70" y="108">2025</text></svg>
                   <strong>Certified Argo Project Associate</strong>
-                  <small>Linux Foundation<br />2025</small>
+                  <span class="sr-only">, Linux Foundation, 2025</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/f935d9ec-7c9a-43e9-a65f-394552f7f266/linked_in_profile" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-b" style="--r: 7deg" viewBox="0 0 140 140" aria-hidden="true"><path d="M70 6 126 38V102L70 134 14 102V38Z" /><path class="thin" d="M70 13 120 41.500V98.500L70 127 20 98.500V41.500Z" /><text class="tiny" x="70" y="42">LINUX</text><text class="tiny" x="70" y="52">FOUNDATION</text><path class="thin" d="M20 59H120M20 92H120" /><text class="code" x="70" y="85">ICA</text><text class="yr" x="70" y="108">2026</text></svg>
                   <strong>Istio Certified Associate</strong>
-                  <small>Linux Foundation<br />2026</small>
+                  <span class="sr-only">, Linux Foundation, 2026</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/18e3b3e3-436d-419a-ad2a-cdc4ad603782/linked_in_profile" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-b" style="--r: -4deg" viewBox="0 0 140 140" aria-hidden="true"><path d="M70 6 126 38V102L70 134 14 102V38Z" /><path class="thin" d="M70 13 120 41.500V98.500L70 127 20 98.500V41.500Z" /><text class="tiny" x="70" y="42">LINUX</text><text class="tiny" x="70" y="52">FOUNDATION</text><path class="thin" d="M20 59H120M20 92H120" /><text class="code" x="70" y="85">PCA</text><text class="yr" x="70" y="108">2026</text></svg>
                   <strong>Prometheus Certified Associate</strong>
-                  <small>Linux Foundation<br />2026</small>
+                  <span class="sr-only">, Linux Foundation, 2026</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/94de96ab-9429-4aa2-ad2f-daf6d67ccd73/linked_in_profile" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-c" style="--r: -5deg" viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="70" rx="66" ry="49" /><ellipse class="thin" cx="70" cy="70" rx="60" ry="43" /><text class="tiny" x="70" y="47">AWS CERTIFIED</text><text class="code" x="70" y="82">SAA</text><text class="yr" x="70" y="99">2024</text></svg>
                   <strong>AWS Certified Solutions Architect – Associate</strong>
-                  <small>Amazon Web Services<br />2024</small>
+                  <span class="sr-only">, Amazon Web Services, 2024</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/ba353a86-6c76-4aff-b564-addd462716a5/linked_in_profile" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-c" style="--r: 6deg" viewBox="0 0 140 140" aria-hidden="true"><ellipse cx="70" cy="70" rx="66" ry="49" /><ellipse class="thin" cx="70" cy="70" rx="60" ry="43" /><text class="tiny" x="70" y="47">AWS CERTIFIED</text><text class="code" x="70" y="82">SCS</text><text class="yr" x="70" y="99">2024</text></svg>
                   <strong>AWS Certified Security – Specialty</strong>
-                  <small>Amazon Web Services<br />2024</small>
+                  <span class="sr-only">, Amazon Web Services, 2024</span>
                 </a>
               </li>
               <li>
                 <a href="https://www.credly.com/badges/c188ab51-965d-449d-a8dd-81d8c3e3ee52" target="_blank" rel="noreferrer">
                   <svg class="stamp ink-d" style="--r: -8deg" viewBox="0 0 140 140" aria-hidden="true"><rect x="6" y="28" width="128" height="84" rx="5" /><rect class="thin" x="11" y="33" width="118" height="74" rx="2" /><text class="tiny" x="70" y="49">RED HAT CERTIFIED</text><text class="code" x="70" y="80">RH</text><text class="yr" x="70" y="99">2025</text></svg>
                   <strong>Red Hat Certified Developer in Cloud-native Applications</strong>
-                  <small>Red Hat<br />2025</small>
+                  <span class="sr-only">, Red Hat, 2025</span>
                 </a>
               </li>
             </ul>
@@ -658,7 +653,7 @@
             </p>
             <p>
               Heute helfe ich Teams beim Entwurf von Rancher- und OpenShift-Plattformen, GitOps-Delivery
-              und OpenTelemetry-first Observability, mit einer Schwäche für Developer Experience.
+              und Observability mit OpenTelemetry, dazu kommt eine Schwäche für Developer Experience.
               Studiert habe ich Software Design an der FH Joanneum, wo ich heute jedes Jahr Kubernetes
               unterrichte, und ich organisiere die Community Cloud Native Carinthia. Ich arbeite auf
               Deutsch und Englisch.
@@ -667,9 +662,9 @@
 
           <div class="terminal" data-terminal>
             <p class="terminal-bar"><span>michael@platform: ~</span><span data-terminal-hint hidden>help eintippen</span></p>
-            <div class="terminal-body" data-terminal-body tabindex="-1">
+            <div class="terminal-body" data-terminal-body tabindex="0" role="region" aria-label="Terminal">
               <div class="terminal-log" data-terminal-log role="log" aria-label="Terminal-Ausgabe">
-                <p class="t-cmd"><span class="t-prompt" aria-hidden="true">~ $</span> cat michael-klug.yaml</p>
+                <p class="t-cmd"><span class="t-prompt" aria-hidden="true">~ $</span>cat michael-klug.yaml</p>
 <pre class="t-yaml"><code><span class="y-k">apiVersion</span>: <span class="y-s">people.cloud-native.at/v1</span>
 <span class="y-k">kind</span>: <span class="y-s">PlatformArchitect</span>
 <span class="y-k">metadata</span>:
@@ -689,15 +684,15 @@
   <span class="y-k">stack</span>: [<span class="y-s">kubernetes</span>, <span class="y-s">rancher</span>, <span class="y-s">openshift</span>, <span class="y-s">argocd</span>, <span class="y-s">opentelemetry</span>]
 <span class="y-k">status</span>:
   <span class="y-k">phase</span>: <span class="y-v">Shipping</span>
-  <span class="y-c"># immer zu haben für ein gutes Plattform-Gespräch</span></code></pre>
-                <p class="t-cmd"><span class="t-prompt" aria-hidden="true">~ $</span> kubectl apply -f michael-klug.yaml</p>
+  <span class="y-c"># immer zu haben für ein gutes Plattformgespräch</span></code></pre>
+                <p class="t-cmd"><span class="t-prompt" aria-hidden="true">~ $</span>kubectl apply -f michael-klug.yaml</p>
                 <p class="t-out t-ok">platformarchitect.people.cloud-native.at/michael-klug configured</p>
               </div>
-              <form class="terminal-input" data-terminal-form hidden>
-                <label class="t-prompt" for="terminal-cmd">~ $</label>
-                <input id="terminal-cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help eingeben und Enter drücken" aria-label="Terminal-Befehl. help eingeben und Enter drücken." />
-              </form>
             </div>
+            <form class="terminal-input" data-terminal-form hidden>
+              <label class="t-prompt" for="terminal-cmd">~ $</label>
+              <input id="terminal-cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help eingeben" aria-label="Terminal-Befehl. help eingeben und Enter drücken." />
+            </form>
           </div>
         </div>
       </section>
@@ -706,7 +701,7 @@
       <section class="contact" id="contact" aria-labelledby="contact-title">
         <div class="band band-red">
           <div class="wrap">
-            <h2 id="contact-title">Ein Plattform-Problem, das sich zu lösen lohnt?</h2>
+            <h2 id="contact-title">Ein Plattformproblem, das sich zu lösen lohnt?</h2>
             <p>
               Ob Architektur, Reibung in der Delivery oder Akzeptanz bei Entwicklungsteams: Für ein gutes
               technisches Gespräch bin ich immer zu haben.
@@ -717,6 +712,7 @@
           <div class="wrap">
             <a class="mail" href="mailto:michiklug85@gmail.com">michiklug85@<wbr />gmail.com</a>
             <button class="button button-quiet" type="button" data-copy="michiklug85@gmail.com"><span data-copy-label>Adresse kopieren</span></button>
+            <span class="sr-only" role="status" data-copy-status></span>
           </div>
         </div>
         <div class="band band-red">
@@ -739,7 +735,7 @@
           <a href="#top">Nach oben</a>
         </nav>
         <p class="credit">
-          Karte: erstellt mit Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH
+          Karte: Produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH
           2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
         </p>
       </div>

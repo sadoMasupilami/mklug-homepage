@@ -24,6 +24,9 @@ const storage = {
   },
 };
 
+/* Look up only what an object defines itself, never what it inherits. */
+const own = (object, key) => (Object.prototype.hasOwnProperty.call(object, key) ? object[key] : undefined);
+
 const yearsSince = (year) => new Date().getFullYear() - year;
 
 document.querySelectorAll("[data-year]").forEach((node) => {
@@ -88,6 +91,11 @@ const setMenu = (open) => {
   if (label)
     label.textContent = open ? t("Close menu", "Menü schließen") : t("Open menu", "Menü öffnen");
   document.body.classList.toggle("menu-open", open);
+  /* The menu covers the page, so the page behind it takes no focus. */
+  document.querySelectorAll("main, .site-footer").forEach((node) => {
+    node.inert = open;
+  });
+  if (open) nav.querySelector("a")?.focus();
 };
 
 menuToggle?.addEventListener("click", () => {
@@ -198,6 +206,21 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   });
 }
 
+/* ----- Legend: one lap around the lake when the tile comes into view ------------ */
+
+document.querySelectorAll("[data-lap]").forEach((lap) => {
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    lap.ownerSVGElement.pauseAnimations();
+    return;
+  }
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) lap.beginElement();
+    },
+    { threshold: 0.6 },
+  ).observe(lap.ownerSVGElement);
+});
+
 /* ----- Copy e-mail -------------------------------------------------------- */
 
 const copyText = async (text) => {
@@ -219,6 +242,7 @@ const copyText = async (text) => {
 
 document.querySelectorAll("[data-copy]").forEach((button) => {
   const label = button.querySelector("[data-copy-label]");
+  const status = document.querySelector("[data-copy-status]");
   const initial = label?.textContent ?? "";
   let timer;
 
@@ -227,6 +251,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       await copyText(button.dataset.copy);
       button.classList.add("is-copied");
       if (label) label.textContent = t("Copied", "Kopiert");
+      if (status) status.textContent = t("Address copied", "Adresse kopiert");
     } catch (error) {
       if (label) label.textContent = t("Press Ctrl+C", "Strg+C drücken");
     }
@@ -234,6 +259,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     timer = window.setTimeout(() => {
       button.classList.remove("is-copied");
       if (label) label.textContent = initial;
+      if (status) status.textContent = "";
     }, 2200);
   });
 });
@@ -248,8 +274,11 @@ if (terminal) {
   const form = terminal.querySelector("[data-terminal-form]");
   const input = form?.querySelector("input");
   const hint = terminal.querySelector("[data-terminal-hint]");
+  /* Kept from the start, so "cat" still works after "clear". */
+  const manifest = terminal.querySelector(".t-yaml code")?.innerHTML ?? "";
   const history = [];
   let historyIndex = 0;
+  let listed = "";
 
   const ext = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`;
 
@@ -389,7 +418,7 @@ if (terminal) {
       line(
         [
           `<b>01</b>  developer experience     ${t("inner loops, dev environments, golden paths", "Inner Loops, Dev-Umgebungen, Golden Paths")}`,
-          `<b>02</b>  rancher &amp; openshift      ${t("platform foundations, multi-cluster patterns", "Plattform-Fundamente, Multi-Cluster-Muster")}`,
+          `<b>02</b>  rancher &amp; openshift      ${t("platform foundations, multi-cluster patterns", "Plattformfundamente, Multi-Cluster-Muster")}`,
           "<b>03</b>  gitops &amp; delivery        argo cd, terraform, gitlab ci",
           `<b>04</b>  platform security        ${t("hardening, policy, cloud security", "Hardening, Policies, Cloud-Security")}`,
           "<b>05</b>  observability &amp; mesh     opentelemetry, istio, prometheus",
@@ -493,7 +522,7 @@ if (terminal) {
 
   const files = {
     "michael-klug.yaml": () =>
-      line(terminal.querySelector(".t-yaml code")?.innerHTML ?? "", "t-out"),
+      line(manifest, "t-out"),
     "README.md": () =>
       line(
         t(
@@ -632,12 +661,13 @@ if (terminal) {
           t("usage: cat <file>  —  try: ls", "Verwendung: cat <datei>  —  Tipp: ls"),
           "t-out t-dim",
         );
-      if (files[file]) return files[file]();
+      const show = own(files, file);
+      if (show) return show();
       text(`cat: ${file}: No such file or directory`, "t-out t-err");
     },
     open: (args) => {
       const key = (args[0] || "").toLowerCase();
-      const href = links[key];
+      const href = own(links, key);
       if (!href)
         return text(
           t(
@@ -708,7 +738,7 @@ if (terminal) {
     historyIndex = history.length;
 
     const [name, ...args] = value.split(/\s+/);
-    const command = commands[name.toLowerCase()];
+    const command = own(commands, name.toLowerCase());
 
     if (command) {
       command(args);
@@ -720,17 +750,21 @@ if (terminal) {
     }
   };
 
+  /* Tab completes a command or lists the options once. Otherwise it moves the focus as usual. */
   const complete = () => {
     const value = input.value;
-    if (!value || /\s/.test(value)) return;
+    if (!value || /\s/.test(value) || value === listed) return false;
     const matches = Object.keys(commands).filter((name) => name.startsWith(value));
+    if (!matches.length) return false;
     if (matches.length === 1) {
       input.value = `${matches[0]} `;
-    } else if (matches.length > 1) {
+    } else {
+      listed = value;
       echoCommand(value);
       text(matches.join("   "), "t-out t-dim");
       scrollToEnd();
     }
+    return true;
   };
 
   const activate = () => {
@@ -742,13 +776,13 @@ if (terminal) {
     event.preventDefault();
     run(input.value);
     input.value = "";
+    listed = "";
     scrollToEnd();
   });
 
   input?.addEventListener("keydown", (event) => {
-    if (event.key === "Tab" && input.value && !/\s/.test(input.value)) {
-      event.preventDefault();
-      complete();
+    if (event.key === "Tab") {
+      if (!event.shiftKey && complete()) event.preventDefault();
     } else if (event.key === "ArrowUp" && history.length) {
       event.preventDefault();
       historyIndex = Math.max(0, historyIndex - 1);

@@ -28,14 +28,16 @@ files directly does not work, because the map and the icons are fetched.
 - `de/index.html` — German version with the same markup, section IDs and structured data
 - `impressum.html` — legal disclosure, privacy note and map credits (German)
 - `404.html` — GitHub Pages "not found" page
-- `styles.css` — design tokens (light and dark via `light-dark()`), layout, components and motion
+- `styles.css` — design tokens (light and dark palette), layout, components, no-JavaScript and
+  print styles
 - `script.js` — theme toggle, navigation, career profile, stamps, copy button and the terminal;
   strings switch between English and German based on `<html lang>`
 - `terrain.js` — WebGL2 renderer for the relief: terrain, contour lines, water, route
 - `stage.js` — connects the relief with the page: camera per section, labels, theme
 - `assets/terrain.bin` — elevation grid, distance to water and the route (gzip, format in `terrain.js`)
 - `assets/map.svg` — contour tiles for the focus section, the lake and the icons
-- `assets/relief-*.webp` — still images of the relief, shown while loading and without WebGL2
+- `assets/relief-*.webp` — still images of the relief, shown while loading and without WebGL2.
+  Re-render them when the hero camera or the relief changes, and update `POSTERS` in `stage.js`
 - `assets/fonts/` — self-hosted subsets of Sofia Sans, Sofia Sans Semi Condensed, Source Serif 4 and
   Geist Mono (SIL OFL 1.1)
 - `assets/` — portrait, favicon, touch icon and social sharing cards (English and German)
@@ -44,7 +46,8 @@ files directly does not work, because the map and the icons are fetched.
 ## The map
 
 Elevations and water come from the Copernicus DEM GLO-30, resampled to 640 × 527 cells of about 72 m.
-Heights are drawn 1.55 times exaggerated.
+Heights are drawn 1.55 times exaggerated. Gaps in the rivers of the source data, the longest
+of them 1.5 km on the Gail, are bridged along the valley floor.
 
 | | Distance | Steepest 200 m |
 | --- | --- | --- |
