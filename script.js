@@ -1,5 +1,3 @@
-window.__mkReady = true;
-
 const root = document.documentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const isGerman = root.lang === "de";
@@ -26,6 +24,9 @@ const storage = {
   },
 };
 
+/* Look up only what an object defines itself, never what it inherits. */
+const own = (object, key) => (Object.prototype.hasOwnProperty.call(object, key) ? object[key] : undefined);
+
 const yearsSince = (year) => new Date().getFullYear() - year;
 
 document.querySelectorAll("[data-year]").forEach((node) => {
@@ -36,7 +37,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const prefersLight = window.matchMedia("(prefers-color-scheme: light)");
-const themeColors = { dark: "#0b0d12", light: "#f5f3ee" };
+const themeColors = { dark: "#0b1a2b", light: "#bfe0f2" };
 
 const currentTheme = () => root.dataset.theme || (prefersLight.matches ? "light" : "dark");
 
@@ -59,6 +60,7 @@ const setTheme = (theme) => {
   root.dataset.theme = theme;
   storage.set("theme", theme);
   syncThemeUi();
+  document.dispatchEvent(new CustomEvent("themechange"));
 };
 
 themeToggle?.addEventListener("click", () => {
@@ -89,6 +91,11 @@ const setMenu = (open) => {
   if (label)
     label.textContent = open ? t("Close menu", "Menü schließen") : t("Open menu", "Menü öffnen");
   document.body.classList.toggle("menu-open", open);
+  /* The menu covers the page, so the page behind it takes no focus. */
+  document.querySelectorAll("main, .site-footer").forEach((node) => {
+    node.inert = open;
+  });
+  if (open) nav.querySelector("a")?.focus();
 };
 
 menuToggle?.addEventListener("click", () => {
@@ -106,7 +113,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+window.matchMedia("(min-width: 64.01rem)").addEventListener("change", (event) => {
   if (event.matches) setMenu(false);
 });
 
@@ -139,37 +146,80 @@ if ("IntersectionObserver" in window && navLinks.size) {
   });
 }
 
-/* ----- Reveal on scroll --------------------------------------------------- */
+/* ----- Career: walk down the elevation profile ----------------------------- */
 
-const revealItems = document.querySelectorAll(".reveal");
+const profileWindow = document.querySelector("[data-window]");
+const jobs = [...document.querySelectorAll("[data-span]")].map((node) => ({
+  node,
+  span: node.dataset.span.split(",").map(Number),
+}));
 
-if ("IntersectionObserver" in window && !reducedMotion.matches) {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
+if (profileWindow && jobs.length && "IntersectionObserver" in window) {
+  let current = [...jobs[0].span];
+  let goal = jobs[0].span;
+  let frame = 0;
+
+  const place = () => {
+    frame = 0;
+    current = current.map((value, i) =>
+      reducedMotion.matches ? goal[i] : value + (goal[i] - value) * 0.14,
+    );
+    if (current.every((value, i) => Math.abs(value - goal[i]) < 0.3)) current = [...goal];
+    profileWindow.setAttribute("x", current[0].toFixed(1));
+    profileWindow.setAttribute("width", (current[1] - current[0]).toFixed(1));
+    if (current.some((value, i) => value !== goal[i])) frame = requestAnimationFrame(place);
+  };
+
+  const jobObserver = new IntersectionObserver(
+    (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        goal = jobs.find((job) => job.node === entry.target).span;
+        if (!frame) frame = requestAnimationFrame(place);
       });
     },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+    { rootMargin: "-48% 0px -50% 0px" },
   );
-  revealItems.forEach((item) => revealObserver.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
+  jobs.forEach((job) => jobObserver.observe(job.node));
+  place();
 }
 
-/* ----- Card spotlight ----------------------------------------------------- */
+/* ----- Stamps: pressed onto the page as they come into view ------------------- */
 
-if (window.matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll("[data-spotlight]").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-    });
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const stampObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, i) => {
+          entry.target.style.setProperty("--i", String(i));
+          entry.target.classList.replace("is-waiting", "is-stamped");
+          observer.unobserve(entry.target);
+        });
+    },
+    { rootMargin: "0px 0px -12% 0px" },
+  );
+  document.querySelectorAll(".page-main, .stamps li").forEach((node) => {
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    node.classList.add("is-waiting");
+    stampObserver.observe(node);
   });
 }
+
+/* ----- Legend: one lap around the lake when the tile comes into view ------------ */
+
+document.querySelectorAll("[data-lap]").forEach((lap) => {
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    lap.ownerSVGElement.pauseAnimations();
+    return;
+  }
+  new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) lap.beginElement();
+    },
+    { threshold: 0.6 },
+  ).observe(lap.ownerSVGElement);
+});
 
 /* ----- Copy e-mail -------------------------------------------------------- */
 
@@ -192,6 +242,7 @@ const copyText = async (text) => {
 
 document.querySelectorAll("[data-copy]").forEach((button) => {
   const label = button.querySelector("[data-copy-label]");
+  const status = document.querySelector("[data-copy-status]");
   const initial = label?.textContent ?? "";
   let timer;
 
@@ -200,6 +251,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
       await copyText(button.dataset.copy);
       button.classList.add("is-copied");
       if (label) label.textContent = t("Copied", "Kopiert");
+      if (status) status.textContent = t("Address copied", "Adresse kopiert");
     } catch (error) {
       if (label) label.textContent = t("Press Ctrl+C", "Strg+C drücken");
     }
@@ -207,6 +259,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     timer = window.setTimeout(() => {
       button.classList.remove("is-copied");
       if (label) label.textContent = initial;
+      if (status) status.textContent = "";
     }, 2200);
   });
 });
@@ -221,8 +274,11 @@ if (terminal) {
   const form = terminal.querySelector("[data-terminal-form]");
   const input = form?.querySelector("input");
   const hint = terminal.querySelector("[data-terminal-hint]");
+  /* Kept from the start, so "cat" still works after "clear". */
+  const manifest = terminal.querySelector(".t-yaml code")?.innerHTML ?? "";
   const history = [];
   let historyIndex = 0;
+  let listed = "";
 
   const ext = (href, text) => `<a href="${href}" target="_blank" rel="noreferrer">${text}</a>`;
 
@@ -362,7 +418,7 @@ if (terminal) {
       line(
         [
           `<b>01</b>  developer experience     ${t("inner loops, dev environments, golden paths", "Inner Loops, Dev-Umgebungen, Golden Paths")}`,
-          `<b>02</b>  rancher &amp; openshift      ${t("platform foundations, multi-cluster patterns", "Plattform-Fundamente, Multi-Cluster-Muster")}`,
+          `<b>02</b>  rancher &amp; openshift      ${t("platform foundations, multi-cluster patterns", "Plattformfundamente, Multi-Cluster-Muster")}`,
           "<b>03</b>  gitops &amp; delivery        argo cd, terraform, gitlab ci",
           `<b>04</b>  platform security        ${t("hardening, policy, cloud security", "Hardening, Policies, Cloud-Security")}`,
           "<b>05</b>  observability &amp; mesh     opentelemetry, istio, prometheus",
@@ -466,7 +522,7 @@ if (terminal) {
 
   const files = {
     "michael-klug.yaml": () =>
-      line(terminal.querySelector(".t-yaml code")?.innerHTML ?? "", "t-out"),
+      line(manifest, "t-out"),
     "README.md": () =>
       line(
         t(
@@ -605,12 +661,13 @@ if (terminal) {
           t("usage: cat <file>  —  try: ls", "Verwendung: cat <datei>  —  Tipp: ls"),
           "t-out t-dim",
         );
-      if (files[file]) return files[file]();
+      const show = own(files, file);
+      if (show) return show();
       text(`cat: ${file}: No such file or directory`, "t-out t-err");
     },
     open: (args) => {
       const key = (args[0] || "").toLowerCase();
-      const href = links[key];
+      const href = own(links, key);
       if (!href)
         return text(
           t(
@@ -681,7 +738,7 @@ if (terminal) {
     historyIndex = history.length;
 
     const [name, ...args] = value.split(/\s+/);
-    const command = commands[name.toLowerCase()];
+    const command = own(commands, name.toLowerCase());
 
     if (command) {
       command(args);
@@ -693,37 +750,39 @@ if (terminal) {
     }
   };
 
+  /* Tab completes a command or lists the options once. Otherwise it moves the focus as usual. */
   const complete = () => {
     const value = input.value;
-    if (!value || /\s/.test(value)) return;
+    if (!value || /\s/.test(value) || value === listed) return false;
     const matches = Object.keys(commands).filter((name) => name.startsWith(value));
+    if (!matches.length) return false;
     if (matches.length === 1) {
       input.value = `${matches[0]} `;
-    } else if (matches.length > 1) {
+    } else {
+      listed = value;
       echoCommand(value);
       text(matches.join("   "), "t-out t-dim");
       scrollToEnd();
     }
+    return true;
   };
 
   const activate = () => {
-    terminal.classList.remove("is-pending", "is-booting");
     form.hidden = false;
     if (hint) hint.hidden = false;
-    scrollToEnd();
   };
 
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     run(input.value);
     input.value = "";
+    listed = "";
     scrollToEnd();
   });
 
   input?.addEventListener("keydown", (event) => {
-    if (event.key === "Tab" && input.value && !/\s/.test(input.value)) {
-      event.preventDefault();
-      complete();
+    if (event.key === "Tab") {
+      if (!event.shiftKey && complete()) event.preventDefault();
     } else if (event.key === "ArrowUp" && history.length) {
       event.preventDefault();
       historyIndex = Math.max(0, historyIndex - 1);
@@ -744,23 +803,5 @@ if (terminal) {
     input?.focus({ preventScroll: true });
   });
 
-  /* Boot sequence: replay the pre-rendered lines once the terminal is in view. */
-  const lines = [...log.children];
-  lines.forEach((node, index) => node.style.setProperty("--i", String(index)));
-
-  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-    activate();
-  } else {
-    terminal.classList.add("is-pending");
-    const bootObserver = new IntersectionObserver(
-      (entries, observer) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        terminal.classList.replace("is-pending", "is-booting");
-        window.setTimeout(activate, lines.length * 140 + 700);
-      },
-      { threshold: 0.3 },
-    );
-    bootObserver.observe(terminal);
-  }
+  activate();
 }
