@@ -1,5 +1,3 @@
-window.__mkReady = true;
-
 const root = document.documentElement;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const isGerman = root.lang === "de";
@@ -36,7 +34,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 
 const themeToggle = document.querySelector("[data-theme-toggle]");
 const prefersLight = window.matchMedia("(prefers-color-scheme: light)");
-const themeColors = { dark: "#0b0d12", light: "#f5f3ee" };
+const themeColors = { dark: "#0b1a2b", light: "#bfe0f2" };
 
 const currentTheme = () => root.dataset.theme || (prefersLight.matches ? "light" : "dark");
 
@@ -59,6 +57,7 @@ const setTheme = (theme) => {
   root.dataset.theme = theme;
   storage.set("theme", theme);
   syncThemeUi();
+  document.dispatchEvent(new CustomEvent("themechange"));
 };
 
 themeToggle?.addEventListener("click", () => {
@@ -106,7 +105,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-window.matchMedia("(min-width: 1024px)").addEventListener("change", (event) => {
+window.matchMedia("(min-width: 64.01rem)").addEventListener("change", (event) => {
   if (event.matches) setMenu(false);
 });
 
@@ -139,35 +138,63 @@ if ("IntersectionObserver" in window && navLinks.size) {
   });
 }
 
-/* ----- Reveal on scroll --------------------------------------------------- */
+/* ----- Career: walk down the elevation profile ----------------------------- */
 
-const revealItems = document.querySelectorAll(".reveal");
+const profileWindow = document.querySelector("[data-window]");
+const jobs = [...document.querySelectorAll("[data-span]")].map((node) => ({
+  node,
+  span: node.dataset.span.split(",").map(Number),
+}));
 
-if ("IntersectionObserver" in window && !reducedMotion.matches) {
-  const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
+if (profileWindow && jobs.length && "IntersectionObserver" in window) {
+  let current = [...jobs[0].span];
+  let goal = jobs[0].span;
+  let frame = 0;
+
+  const place = () => {
+    frame = 0;
+    current = current.map((value, i) =>
+      reducedMotion.matches ? goal[i] : value + (goal[i] - value) * 0.14,
+    );
+    if (current.every((value, i) => Math.abs(value - goal[i]) < 0.3)) current = [...goal];
+    profileWindow.setAttribute("x", current[0].toFixed(1));
+    profileWindow.setAttribute("width", (current[1] - current[0]).toFixed(1));
+    if (current.some((value, i) => value !== goal[i])) frame = requestAnimationFrame(place);
+  };
+
+  const jobObserver = new IntersectionObserver(
+    (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
+        goal = jobs.find((job) => job.node === entry.target).span;
+        if (!frame) frame = requestAnimationFrame(place);
       });
     },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
+    { rootMargin: "-48% 0px -50% 0px" },
   );
-  revealItems.forEach((item) => revealObserver.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
+  jobs.forEach((job) => jobObserver.observe(job.node));
+  place();
 }
 
-/* ----- Card spotlight ----------------------------------------------------- */
+/* ----- Stamps: pressed onto the page as they come into view ------------------- */
 
-if (window.matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll("[data-spotlight]").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-      card.style.setProperty("--my", `${event.clientY - rect.top}px`);
-    });
+if ("IntersectionObserver" in window && !reducedMotion.matches) {
+  const stampObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .forEach((entry, i) => {
+          entry.target.style.setProperty("--i", String(i));
+          entry.target.classList.replace("is-waiting", "is-stamped");
+          observer.unobserve(entry.target);
+        });
+    },
+    { rootMargin: "0px 0px -12% 0px" },
+  );
+  document.querySelectorAll(".page-main, .stamps li").forEach((node) => {
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    node.classList.add("is-waiting");
+    stampObserver.observe(node);
   });
 }
 
@@ -707,10 +734,8 @@ if (terminal) {
   };
 
   const activate = () => {
-    terminal.classList.remove("is-pending", "is-booting");
     form.hidden = false;
     if (hint) hint.hidden = false;
-    scrollToEnd();
   };
 
   form?.addEventListener("submit", (event) => {
@@ -744,23 +769,5 @@ if (terminal) {
     input?.focus({ preventScroll: true });
   });
 
-  /* Boot sequence: replay the pre-rendered lines once the terminal is in view. */
-  const lines = [...log.children];
-  lines.forEach((node, index) => node.style.setProperty("--i", String(index)));
-
-  if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-    activate();
-  } else {
-    terminal.classList.add("is-pending");
-    const bootObserver = new IntersectionObserver(
-      (entries, observer) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        terminal.classList.replace("is-pending", "is-booting");
-        window.setTimeout(activate, lines.length * 140 + 700);
-      },
-      { threshold: 0.3 },
-    );
-    bootObserver.observe(terminal);
-  }
+  activate();
 }
